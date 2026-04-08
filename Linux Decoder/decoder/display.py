@@ -2,7 +2,6 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
-from rich.rule import Rule
 from rich import box
 
 from .models import DecodeResponse, Token, TOKEN_TYPE_COLORS, TOKEN_TYPE_LABELS

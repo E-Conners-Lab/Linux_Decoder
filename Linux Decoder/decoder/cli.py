@@ -50,11 +50,13 @@ def decode(
         help="Start an interactive loop — decode commands one at a time.",
     ),
 ) -> None:
-    """Decode a Linux command token by token using Claude."""
+    """Decode a Linux command token by token."""
 
     if interactive:
         console.print("\n[bold]Linux Command Decoder[/bold] — interactive mode")
-        console.print("[dim]Type a command and press Enter. Ctrl+C or 'exit' to quit.[/dim]\n")
+        console.print(
+            "[dim]Type a command and press Enter. Ctrl+C or 'exit' to quit.[/dim]\n"
+        )
         while True:
             try:
                 cmd = Prompt.ask("[bold green]command[/bold green]")
@@ -79,8 +81,8 @@ def decode(
 
     if command is None:
         render_error(
-            'provide a command as an argument or use --interactive.\n'
-            '  Example: decoder "find /var/log -type f -name \'*.log\' -mtime +30"'
+            "provide a command as an argument or use --interactive.\n"
+            "  Example: decoder \"find /var/log -type f -name '*.log' -mtime +30\""
         )
         raise typer.Exit(code=1)
 

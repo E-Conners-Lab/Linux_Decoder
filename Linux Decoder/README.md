@@ -34,8 +34,8 @@ ollama pull llama3.1:8b
 **2. Clone and set up a virtual environment**
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/linux-cmd-decoder.git
-cd linux-cmd-decoder
+git clone https://github.com/E-Conners-Lab/Linux_Decoder.git
+cd Linux_Decoder
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -72,13 +72,16 @@ cat commands.txt | python main.py
 
 ## Choosing a Model
 
-Set `OLLAMA_MODEL` in your `.env` to any model you have in Ollama:
+Set `OLLAMA_MODEL` in your `.env` to any model you have pulled in Ollama. Any model that can follow structured JSON output works — pick one that fits your hardware:
 
 ```bash
 OLLAMA_MODEL=llama3.1:8b      # Fast, good for most commands
-OLLAMA_MODEL=qwen3.5:35b      # More accurate, slower
+OLLAMA_MODEL=gemma4:12b       # Strong reasoning, moderate hardware
+OLLAMA_MODEL=qwen3:30b        # More accurate, slower
 OLLAMA_MODEL=llama3.1:70b     # Best accuracy, needs strong hardware
 ```
+
+To see what you have available: `ollama list`
 
 Better model + better hardware = better results.
 

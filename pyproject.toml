@@ -3,4 +3,11 @@ name = "linux-decoder"
 version = "0.1.0"
 description = "Add your description here"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "fastapi>=0.135.3",
+    "pydantic>=2.12.5",
+    "pydantic-settings>=2.13.1",
+    "slowapi>=0.1.9",
+    "typer>=0.24.1",
+    "uvicorn>=0.44.0",
+]

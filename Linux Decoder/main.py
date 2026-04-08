@@ -11,40 +11,18 @@ API server:
     # or directly:
     uvicorn decoder.api:app --reload
 """
+
 import sys
 from typing import Optional
 
 import typer
 from rich.console import Console
-from rich.prompt import Prompt
 
-from decoder.client import decode_command
-from decoder.display import render_result, render_error
+from decoder.cli import _run
+from decoder.display import render_error
 
 app = typer.Typer(add_completion=False)
 console = Console()
-
-
-def _run(command: str) -> None:
-    command = command.strip()
-    if not command:
-        render_error("empty command — nothing to decode")
-        raise typer.Exit(code=1)
-    if len(command) > 2000:
-        render_error("command too long (max 2000 characters)")
-        raise typer.Exit(code=1)
-
-    with console.status("[dim]Decoding...[/dim]", spinner="dots"):
-        try:
-            result = decode_command(command)
-        except ValueError as exc:
-            render_error(f"invalid API response: {exc}")
-            raise typer.Exit(code=1)
-        except Exception as exc:
-            render_error(f"API call failed: {exc}")
-            raise typer.Exit(code=1)
-
-    render_result(result)
 
 
 @app.command()
@@ -56,15 +34,14 @@ def main(
     interactive: bool = typer.Option(
         False, "--interactive", "-i", help="Start an interactive loop."
     ),
-    serve: bool = typer.Option(
-        False, "--serve", help="Start the API server."
-    ),
+    serve: bool = typer.Option(False, "--serve", help="Start the API server."),
 ) -> None:
-    """Decode a Linux command token by token using Claude."""
+    """Decode a Linux command token by token."""
 
     if serve:
         import uvicorn
         from decoder.config import get_settings
+
         settings = get_settings()
         uvicorn.run(
             "decoder.api:app",
@@ -76,8 +53,12 @@ def main(
         return
 
     if interactive:
+        from rich.prompt import Prompt
+
         console.print("\n[bold]Linux Command Decoder[/bold] — interactive mode")
-        console.print("[dim]Type a command and press Enter. Ctrl+C or 'exit' to quit.[/dim]\n")
+        console.print(
+            "[dim]Type a command and press Enter. Ctrl+C or 'exit' to quit.[/dim]\n"
+        )
         while True:
             try:
                 cmd = Prompt.ask("[bold green]command[/bold green]")
@@ -102,8 +83,8 @@ def main(
 
     if command is None:
         render_error(
-            'provide a command as an argument or use --interactive.\n'
-            '  Example: python main.py "find /var/log -type f -name \'*.log\' -mtime +30"'
+            "provide a command as an argument or use --interactive.\n"
+            "  Example: python main.py \"find /var/log -type f -name '*.log' -mtime +30\""
         )
         raise typer.Exit(code=1)
 

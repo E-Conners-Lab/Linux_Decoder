@@ -78,7 +78,6 @@ Set `OLLAMA_MODEL` in your `.env` to any model you have pulled in Ollama. Any mo
 OLLAMA_MODEL=llama3.1:8b      # Fast, good for most commands
 OLLAMA_MODEL=gemma4:12b       # Strong reasoning, moderate hardware
 OLLAMA_MODEL=qwen3:30b        # More accurate, slower
-OLLAMA_MODEL=llama3.1:70b     # Best accuracy, needs strong hardware
 ```
 
 To see what you have available: `ollama list`
